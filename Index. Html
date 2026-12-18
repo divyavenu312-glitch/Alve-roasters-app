@@ -1,0 +1,61 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Alve Roasters Billing</title>
+<style>
+body{font-family:Arial;background:#f2f2f2;padding:15px}
+.container{background:white;padding:20px;border-radius:12px;max-width:500px;margin:auto}
+h2{text-align:center;color:#654321}
+input{width:100%;padding:12px;margin:7px 0;box-sizing:border-box;border:1px solid #ccc;border-radius:6px}
+button{padding:12px;border:0;border-radius:6px;background:#654321;color:white;margin:5px;cursor:pointer}
+table{width:100%;margin-top:15px;border-collapse:collapse}
+td,th{padding:9px;border-bottom:1px solid #ddd;text-align:left}
+.total{text-align:right;font-size:22px;font-weight:bold;margin-top:20px}
+@media print{button{display:none}body{background:white}}
+</style>
+</head>
+<body>
+<div class="container">
+<h2>ALVE ROASTERS</h2>
+<p style="text-align:center">BILLING APPLICATION</p>
+<input id="customer" placeholder="Customer Name">
+<input id="phone" placeholder="Phone Number">
+<hr>
+<input id="item" placeholder="Product Name">
+<input id="price" type="number" placeholder="Price">
+<input id="qty" type="number" placeholder="Quantity" value="1">
+<button onclick="addItem()">Add Product</button>
+<table>
+<thead><tr><th>Product</th><th>Qty</th><th>Amount</th></tr></thead>
+<tbody id="items"></tbody>
+</table>
+<div class="total">Total: ₹<span id="total">0</span></div>
+<button onclick="window.print()">Print Bill</button>
+<button onclick="location.reload()">New Bill</button>
+</div>
+<script>
+let total=0;
+function addItem(){
+let name=document.getElementById('item').value;
+let price=Number(document.getElementById('price').value);
+let qty=Number(document.getElementById('qty').value);
+if(!name||price<=0||qty<=0){alert('Enter product details');return;}
+let amount=price*qty;
+total+=amount;
+let row=document.createElement('tr');
+[name,qty,amount.toFixed(2)].forEach(v=>{
+let td=document.createElement('td');
+td.textContent=v;
+row.appendChild(td);
+});
+document.getElementById('items').appendChild(row);
+document.getElementById('total').textContent=total.toFixed(2);
+document.getElementById('item').value='';
+document.getElementById('price').value='';
+document.getElementById('qty').value=1;
+}
+</script>
+</body>
+</html>
